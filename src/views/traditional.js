@@ -65,6 +65,8 @@ function projectCard(p) {
 
 
   `;
+  if (!p.screenshot) return el;
+
   const thumb = document.createElement("div");
   thumb.className = "thumb";
 
@@ -82,8 +84,7 @@ function projectCard(p) {
   }, { once: true });
 
   img.addEventListener("error", () => {
-    img.remove();
-    thumb.textContent = "[Screenshot Placeholder]";
+    thumb.remove();
   }, { once: true });
 
   img.addEventListener("click", () => {

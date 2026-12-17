@@ -163,6 +163,7 @@ function render() {
 
   if (unmount) unmount();
   main.innerHTML = "";
+  window.scrollTo({ top: 0, behavior: "instant" });
 
   const mount = routes[path] || routes["/"];
   const resolvedPath = routes[path] ? path : "/";
