@@ -27,8 +27,7 @@ export function mountContact(container) {
       ${waves()}
       <div class="container contactContent">
         <div class="contactLocation">Hong Kong <time></time></div>
-        <h1>Let’s talk<span>.</span></h1>
-        <p>Have a role in mind or a question about my work? I’d love to hear from you.</p>
+        <h1>Contact</h1>
         <div class="contactActions">
           <div class="contactAction">
             <a href="mailto:${email}">
