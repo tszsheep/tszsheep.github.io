@@ -47,7 +47,6 @@ function makeShell() {
           <a class="menuLink" href="#/contact" data-nav="/contact">Contact</a>
         </nav>
 
-        <div class="menuHint">Tap anywhere to close</div>
       </div>
     </div>
 

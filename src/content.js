@@ -29,6 +29,8 @@ export const SKILLS = {
 export const PROJECTS = [
   {
     id: "gotosim",
+    // gotosim screenshots
+    // end gotosim screenshots
     name: "GoToSim",
     period: "May 2025 – Nov 2026",
     oneLiner: "Software Developer · Hong Kong driving simulator",
@@ -106,6 +108,8 @@ export const PROJECTS = [
 
   {
     id: "dysphagia",
+    // dysphagia screenshots
+    // end dysphagia screenshots
     name: "AR-Guided Dysphagia Management Trainer",
     period: "Independent project",
     oneLiner: "An interactive swallowing simulation for a training mannequin",
@@ -272,14 +276,6 @@ export const PROJECTS = [
   }
 ];
 
-export const RESEARCH = [
-  {
-    title: "AI-Based Private Car Driving Simulator with Realistic Traffic Scenarios in Hong Kong",
-    note: "Capstone research with Prof. Jeff Kai-Tai Tang, The Hong Kong Polytechnic University."
-  }
-];
-
-// NEW: Looking for section
 export const LOOKING_FOR = {
   text:
     "I’m looking for software development, application support and QA roles where I can build features, investigate defects and test how systems behave in use."
@@ -290,7 +286,6 @@ export const ELEVATOR_FLOORS = [
   { floor: 1, key: "about", label: "About" },
   { floor: 2, key: "projects", label: "Projects" },
   { floor: 3, key: "skills", label: "Skills" },
-  { floor: 4, key: "research", label: "Research" },
-  { floor: 5, key: "looking", label: "What I’m Looking For" },
-  { floor: 6, key: "contact", label: "Contact" }
+  { floor: 4, key: "looking", label: "What I’m Looking For" },
+  { floor: 5, key: "contact", label: "Contact" }
 ];

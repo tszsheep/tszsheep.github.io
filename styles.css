@@ -1018,11 +1018,7 @@ body[data-page="home"] #main{
 .menuLink.active{
   color: rgba(255,255,255,1);
 }
-.menuHint{
-  margin-top: 18px;
-  color: rgba(255,255,255,0.60);
-  font-size: 12px;
-}
+
 
 /* HERO VIDEO */
 .hero{
@@ -1436,22 +1432,6 @@ details[open] .hsSummaryIcon::after{
 
 /* Contact page */
 .contactWrap{ padding: 42px 0 70px; }
-.contactChooser{
-  display:flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 16px;
-}
-.contactTab{
-  border-radius: 999px;
-  padding: 10px 14px;
-  border: 1px solid rgba(0,0,0,0.14);
-  background: rgba(0,0,0,0.02);
-  cursor:pointer;
-}
-.contactTab.active{
-  background: rgba(0,0,0,0.08);
-}
 .contactPanel{
   margin-top: 18px;
   padding: 18px;
@@ -2537,32 +2517,9 @@ body.themeContact .hsRule{
   background: rgba(0,0,0,0.12);
 }
 
-/* tabs centered */
-body.themeContact .contactChooser{
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-/* tabs styled for white page */
-body.themeContact .contactTab{
-  background: #fff;
-  color: rgba(0,0,0,0.90);
-  border: 1px solid rgba(0,0,0,0.16);
-  border-radius: 999px;
-  padding: 10px 14px;
-  cursor: pointer;
-}
-body.themeContact .contactTab.active{
-  background: rgba(0,0,0,0.92);
-  color: #fff;
-  border-color: rgba(0,0,0,0.92);
-}
-
 /* panel centered + readable */
 body.themeContact .contactPanel{
-  width: min(720px, 100%);
+  width: min(440px, 100%);
   background: rgba(0,0,0,0.03);
   border: 1px solid rgba(0,0,0,0.12);
   border-radius: 18px;
@@ -2572,7 +2529,7 @@ body.themeContact .contactPanel{
 /* make each row truly centered (stack label above value) */
 body.themeContact .contactPanelGrid{
   display: grid;
-  gap: 12px;
+  gap: 24px;
   justify-items: center;
 }
 

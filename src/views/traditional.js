@@ -1,5 +1,5 @@
 // traditional.js
-import { PROFILE, SKILLS, PROJECTS, RESEARCH, LOOKING_FOR } from "../content.js";
+import { PROFILE, SKILLS, PROJECTS, LOOKING_FOR } from "../content.js";
 
 function safeUrl(raw) {
   if (!raw) return null;
@@ -165,18 +165,6 @@ export function mountTraditional(container) {
   skillWrap.appendChild(skillGroup("AI & Automation", SKILLS.ai));
   skills.appendChild(skillWrap);
   wrap.appendChild(skills);
-
-  // RESEARCH
-  const research = document.createElement("section");
-  research.className = "card section section--research";
-  research.id = "research";
-  research.innerHTML = `
-    <h2>Research</h2>
-    <ul class="bullets">
-      ${RESEARCH.map(r => `<li><strong>${r.title}</strong> — ${r.note}</li>`).join("")}
-    </ul>
-  `;
-  wrap.appendChild(research);
 
   // WHAT I'M LOOKING FOR
   const looking = document.createElement("section");

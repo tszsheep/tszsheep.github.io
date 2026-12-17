@@ -1,0 +1,1 @@
+Put public screenshots here. Use 01.webp, 02.webp or numbered PNG and JPG files. The first image is the Main Portfolio cover. All images appear in the recruiter gallery after running `node scripts/screenshots.mjs` from the repository root and committing the files and updated src/content.js.
