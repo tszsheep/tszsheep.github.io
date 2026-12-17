@@ -1430,42 +1430,6 @@ details[open] .hsSummaryIcon::after{
   transform: translateY(0);
 }
 
-/* Contact page */
-.contactWrap{ padding: 42px 0 70px; }
-.contactPanel{
-  margin-top: 18px;
-  padding: 18px;
-  border-radius: 16px;
-  border: 1px solid rgba(0,0,0,0.12);
-  background: rgba(0,0,0,0.02);
-}
-.contactPanelTitle{
-  font-weight: 700;
-  margin-bottom: 10px;
-}
-.contactPanelGrid{
-  display:grid;
-  gap: 10px;
-}
-.contactRow{
-  display:grid;
-  grid-template-columns: 110px 1fr;
-  gap: 12px;
-  align-items:center;
-}
-.contactKey{
-  color: rgba(0,0,0,0.58);
-  font-size: 12px;
-  letter-spacing: 0.10em;
-  text-transform: uppercase;
-}
-.contactVal a{
-  color: rgba(0,0,0,0.86);
-  text-decoration:none;
-  word-break: break-word;
-}
-.contactVal a:hover{ text-decoration: underline; }
-
 body[data-page="home"] .heroContent{
   /* fill viewport */
   min-height: 100vh;
@@ -2442,148 +2406,125 @@ details[open] .hsAccBodyInner{
   -webkit-user-drag: none;
 }
 
-/* =========================================================
-   Contact page only: white theme + centered + no header gap
-   Add this at the VERY BOTTOM of styles.css
-   ========================================================= */
-
-body.themeContact{
-  /* switch the page to a plain white surface */
-  background: #fff;
-  color: rgba(0,0,0,0.92);
-
-  /* override your design tokens locally */
-  --bg: #fff;
-  --text: rgba(0,0,0,0.92);
-  --muted: rgba(0,0,0,0.64);
-  --line: rgba(0,0,0,0.12);
-  --panel: rgba(0,0,0,0.03);
-  --panel2: rgba(0,0,0,0.06);
-}
-
-/* 1) Header (topbar) becomes white ONLY on contact page */
-body.themeContact .topbar{
-  background: rgba(255,255,255,0.92);
-  border-bottom: 1px solid rgba(0,0,0,0.10);
-  backdrop-filter: blur(12px);
-}
-
-/* nav colors on white header */
-body.themeContact .brand span{ color: rgba(0,0,0,0.60); }
-
-body.themeContact .navlinks a{
-  color: rgba(0,0,0,0.68);
-}
-body.themeContact .navlinks a:hover{
-  background: rgba(0,0,0,0.04);
-  border-color: rgba(0,0,0,0.12);
-  color: rgba(0,0,0,0.92);
-  text-decoration: none;
-}
-body.themeContact .navlinks a.active{
-  background: rgba(0,0,0,0.06);
-  border-color: rgba(0,0,0,0.18);
-  color: rgba(0,0,0,0.92);
-}
-
-/* 2) Remove the gap below header: override global main padding-top */
-body.themeContact main,
-body.themeContact #main{
-  padding-top: 0;          /* key line that removes the “gap” */
-  /* keep your bottom spacing if you want */
-  padding-bottom: 60px;
-}
-
-/* 3) Center everything on the contact page */
-body.themeContact .contactPage{
-  width: 100%;
-}
-
-body.themeContact .contactWrap{
+/* Contact */
+body[data-page="contact"] #main { padding: 0; }
+body[data-page="contact"] .topbar { background: transparent; border: none; backdrop-filter: none; }
+.contactPage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
   min-height: 100vh;
   min-height: 100svh;
+  padding: 112px 0 80px;
+  background: radial-gradient(ellipse at 88% 46%, #103c53, transparent 44%),
+              radial-gradient(ellipse at 53% 95%, #192250, transparent 60%), #070d19;
+  color: #f6faff;
+  font-family: var(--font-body);
+}
+.contactWaves {
+  position: absolute;
+  z-index: -1;
+  right: -9%;
+  top: 0;
+  width: 82%;
+  height: 100%;
+  mask-image: linear-gradient(90deg, transparent 4%, #000 52%);
+  transition: transform .65s ease-out;
+}
+.contactContent { min-width: 0; }
+.contactLocation, .contactAction small {
+  font: 600 12px/1.5 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.contactLocation { display: flex; gap: 12px; align-items: center; color: #a6f7e7; }
+.contactLocation::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #76fbe2;
+  box-shadow: 0 0 16px #39e8e6;
+}
+.contactLocation time { color: #ccd8ec; border-left: 1px solid #536279; padding-left: 12px; }
+.contactContent h1 {
+  font: 650 clamp(54px, 8.5vw, 128px)/1 var(--font-body);
+  letter-spacing: -.055em;
+  margin: 28px 0 20px;
+}
+.contactContent h1 span, .contactAction svg, .contactActions [role="status"] { color: #86f5e0; }
+.contactContent p {
+  font-size: clamp(17px, 1.5vw, 21px);
+  line-height: 1.55;
+  color: #c2cde0;
+  max-width: 39ch;
+  margin: 0 0 44px;
+  text-wrap: pretty;
+}
+.contactActions { position: relative; max-width: 465px; }
+.contactAction, .contactAction a {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-
-  padding: 94px 0 40px;
-  gap: 16px;
+  gap: 18px;
+  text-decoration: none;
+  color: inherit;
+  font-size: clamp(15px, 1.6vw, 20px);
+  letter-spacing: -.02em;
 }
-
-/* ensure the divider is visible on white */
-body.themeContact .hsRule{
-  background: rgba(0,0,0,0.12);
-}
-
-/* panel centered + readable */
-body.themeContact .contactPanel{
-  width: min(440px, 100%);
-  background: rgba(0,0,0,0.03);
-  border: 1px solid rgba(0,0,0,0.12);
+.contactAction {
+  padding: 18px 16px 18px 20px;
+  border: 1px solid #ffffff29;
   border-radius: 18px;
-  padding: 18px;
+  background: #152237dc;
+  transition: background .2s, border-color .2s;
 }
-
-/* make each row truly centered (stack label above value) */
-body.themeContact .contactPanelGrid{
-  display: grid;
-  gap: 24px;
-  justify-items: center;
+.contactAction + .contactAction { margin-top: 12px; }
+.contactAction a, .contactAction span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.contactAction small { display: block; margin-bottom: 3px; color: #aec1d8; }
+.contactAction svg { flex-shrink: 0; }
+.contactAction button, a.contactAction > svg:last-child {
+  box-sizing: border-box;
+  padding: 12px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 0;
+  background: #ffffff0c;
+  flex: none;
 }
-
-body.themeContact .contactRow{
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 4px;
-  justify-items: center;
+.contactAction button { cursor: pointer; display: grid; place-items: center; }
+.contactAction:hover, .contactAction:focus-within {
+  background: #193248;
+  border-color: #86f5e080;
 }
-
-body.themeContact .contactKey{
-  font-weight: 600;
-  color: rgba(0,0,0,0.60);
+.contactAction button:hover { background: #ffffff24; }
+.contactActions :focus-visible { outline: 2px solid #86f5e0; outline-offset: 4px; }
+.contactActions [role="status"] { position: absolute; top: 100%; padding-top: 12px; font-size: 14px; }
+@media (max-width: 850px) {
+  .contactPage { align-items: end; padding: clamp(158px, 29svh, 320px) 0 70px; }
+  .contactWaves {
+    top: 3%;
+    height: 46%;
+    width: 132%;
+    right: -10%;
+    mask-image: linear-gradient(180deg, transparent, black 42%, transparent 92%);
+  }
+  .contactContent h1 { font-size: clamp(48px, 15vw, 90px); margin: 18px 0 14px; }
+  .contactContent p { margin-bottom: 26px; }
+  .contactAction, .contactAction a { gap: 10px; }
+  .contactAction { padding: 14px 10px 14px 14px; }
 }
-
-body.themeContact .contactVal a{
-  color: rgba(0,0,0,0.92);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+@media (max-width: 370px) {
+  .contactAction > svg:first-child, .contactAction a > svg { display: none; }
 }
-body.themeContact .contactVal a:hover{
-  opacity: 0.78;
+@media (max-height: 620px) {
+  .contactPage { padding-top: 100px; padding-bottom: 48px; }
+  .contactWaves { opacity: .3; }
 }
-/* Contact page header: force black title + black menu text/icon */
-body.themeContact .brandLink,
-body.themeContact .brandName,
-body.themeContact .brand,
-body.themeContact .brand span{
-  color: rgba(0,0,0,0.92) !important;
-}
-
-body.themeContact .menuBtn,
-body.themeContact .menuBtnText{
-  color: rgba(0,0,0,0.92) !important;
-}
-
-/* Menu "hamburger" lines (your icon uses pseudo-elements) */
-body.themeContact .menuIcon::before,
-body.themeContact .menuIcon::after{
-  background: rgba(0,0,0,0.92) !important;
-}
-
-/* If you're still using the older navlinks style */
-body.themeContact .navlinks a{
-  color: rgba(0,0,0,0.72);
-  border-color: rgba(0,0,0,0.12);
-}
-body.themeContact .navlinks a:hover{
-  background: rgba(0,0,0,0.04);
-  color: rgba(0,0,0,0.92);
-}
-body.themeContact .navlinks a.active{
-  background: rgba(0,0,0,0.06);
-  color: rgba(0,0,0,0.92);
+@media (prefers-reduced-motion: reduce) {
+  .contactWaves { transition: none; transform: none !important; }
 }
 
 /* Repo button next to project title */
