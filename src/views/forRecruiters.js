@@ -1,5 +1,5 @@
 // src/views/forRecruiters.js
-import { PROFILE, PROJECTS, SKILLS } from "../content.js";
+import { PROFILE, PROJECTS, LOOKING_FOR } from "../content.js";
 
 const STACK_ICONS = [
   { key: "csharp", label: "C#" },
@@ -28,90 +28,16 @@ const STACK_ICONS = [
 ];
 
 const KPI_ITEMS = [
-  { value: "2,000+", label: "Concurrent Users on WebAR Event Build" },
-  { value: "7,000+", label: "Unique Registrations on MMORPG Server" },
-  { value: "~150", label: "Steady Concurrent Players At Peak" },
-  { value: "1", label: "Project Accelerated by HKSTP Ideation Programme" },
-  { value: "1", label: "Upcoming Academic Publication" },
-  { value: "1", label: "Microsoft Azure Certification" },
+  { value: "70+", label: "Traffic-rule checks implemented at GoToSim" },
+  { value: "2,000+", label: "PolyU-GO! users" },
+  { value: "500", label: "Concurrent PolyU-GO! users" },
+  { value: "1,500+", label: "Images labelled for spoon recognition" },
+  { value: "7,000+", label: "Registered BladeCyber players" },
+  { value: "150+", label: "Peak concurrent BladeCyber players" },
 ];
 
-const RECRUITER_PROJECT_META = {
-  webar: {
-    shortName: "PolyU-GO!",
-    detailTitle: "Pokémon GO–style WebAR Scavenger Hunt for PolyU COMP Info Day",
-    bullets: [
-      "Delivered a Pokémon GO–style WebAR experience under a fixed event deadline by integrating 8th Wall with gameplay flow and UI.",
-      "Built a low-poly PolyU campus asset pipeline from Blender to WebGL and simplified scene complexity for mobile performance.",
-      "Worked directly with PolyU’s marketing team to refine requirements and iterate on content/UX throughout development.",
-      "Supported 2,000+ concurrent users during live usage and received ~90% positive feedback."
-    ],
-  },
-  unity: {
-    shortName: "Hong Kong Driving Simulator",
-    detailTitle: "1:1 Geospatial 3D Replica of a Hong Kong-based Driving Simulator in Unity",
-    bullets: [
-      "Built a 1:1 geospatial 3D replica of the Happy Valley and Chung Yee Street driving-test route in Unity",
-      "Implemented 70+ traffic-rule checks and reporting/logging style logic.",
-      "Shipped a showcase-ready build under a 2-week sprint; wrote patch notes + handoff docs.",
-      "Capstone continuation: aligned to HK driving-test scenarios.",
-      "Demoed at InnoEX; contributed to 500+ potential collaboration leads captured by the team.",
-    ],
-  },
-  wishcraft: {
-    shortName: "Minecraft Server - BladeCyber",
-    detailTitle: "Live MMORPG Multiplayer Experience on Minecraft",
-    bullets: [
-      "Operated a live online game service across Hong Kong/Macau/Taiwan",
-      "Achieved 7,000 unique registrations and ~150 concurrent players on average.",
-      "Implemented scaling/routing + production debugging; tuned configs for reliability under peak load.",
-      "Built and moderated a 1,000+ Discord community for announcements and player support.",
-    ],
-  },
-  petmatch: {
-    shortName: "PetMatch",
-    detailTitle: "A Swipe-based Pet Distribution Platform",
-    bullets: [
-      "Built the full-stack web application (client <-> server + database)",
-      "Designed the database model with MongoDB",
-      "Implemented the Node.js backend API, and delivered the React client UI.",
-      "Implemented swipe-based browsing, matchmaking flows, and data persistence across the database, server, and client layers.",
-      "Set up a Dockerized development environment and basic CI workflow to streamline onboarding and iterative delivery within a 2-week sprint.",
-    ],
-  },
-  candy: {
-    shortName: "Revenge Recipe",
-    detailTitle: "A Unity Candy-themed RPG Game Practice",
-    bullets: [
-      "Designed the candy-theme map and the terrain layout design within 1 week.",
-      "Designed the character model and the monster model.",
-      "Developed the quest system, game flow, and boss fight logic.",
-    ],
-  },
-  unreal: {
-    shortName: "Unreal Island",
-    detailTitle: "An Unreal Engine Auto-material Terrain Design Practice",
-    bullets: [
-      "Terrain-sculpting practice: recreated an island inspired by Sea of Thieves’ Smugglers Bay using UE Landscape.",
-      "Authored a custom terrain auto-material (slope/height blending) to minimize manual texture painting.",
-      "Applied Nanite where appropriate and tuned materials/assets for real-time stability.",
-      "Configured foliage rendering (trees/grass density + LOD) to balance visuals and performance."
-    ],
-  },
-};
-
 function recruiterMeta(p) {
-  const meta = RECRUITER_PROJECT_META[p?.id] || {};
-  return {
-    shortName: meta.shortName || p?.name || "Project",
-    detailTitle: meta.detailTitle || p?.name || "",
-    bullets:
-      Array.isArray(meta.bullets) && meta.bullets.length
-        ? meta.bullets
-        : Array.isArray(p?.responsibilities)
-          ? p.responsibilities.slice(0, 3)
-          : [],
-  };
+  return { shortName: p.name, detailTitle: p.oneLiner, bullets: p.responsibilities };
 }
 
 function renderIconMarquee() {
@@ -244,6 +170,7 @@ function buildGalleryItems(projects) {
   projects.forEach((p) => {
     const meta = recruiterMeta(p);
 
+    if (!p.gallery?.length && !p.screenshot) return;
     const run =
       Array.isArray(p.gallery) && p.gallery.length
         ? p.gallery
@@ -496,7 +423,7 @@ function setupGalleryUI(root) {
   const options = [
     { id: "all", label: "All" },
     ...PROJECTS
-      .filter((p) => p.id !== "capstone") // hide capstone filter chip
+      .filter((p) => p.gallery?.length || p.screenshot)
       .map((p) => ({ id: p.id, label: recruiterMeta(p).shortName })),
   ];
 
@@ -725,15 +652,16 @@ export function mountForRecruiters(container) {
           <h2 class="hsH2">About Me</h2>
           <div class="hsRule"></div>
         </div>
-          <p>HK PolyU BSc Computing graduate with hands-on experience building interactive systems, web applications, and production-facing software.</p>
-          <p>Skilled in Modern Programming Languages(Python/Java/C#), Unity, SQL, debugging, and live-service operations, web development, and technical problem-solving.</p>
-          <p>Actively seeking early-career Software Engineer roles, and also open to Application Support, QA/UAT, and SQL-focused opportunities where I can contribute to the IT industry and grow in a structured team.</p>
+          <p>${PROFILE.education}</p>
+    <p>${PROFILE.summary}</p>
+    <p>${PROFILE.certification}</p>
+    <p>${LOOKING_FOR.text}</p>
       </div>
     </section>
     <section class="hsSection hsSection--white">
       <div class="container" data-reveal>
         <div class="hsSectionTop">
-          <h2 class="hsH2">Proof Points</h2>
+          <h2 class="hsH2">In numbers</h2>
           <div class="hsRule"></div>
         </div>
 
@@ -744,7 +672,7 @@ export function mountForRecruiters(container) {
     <section class="hsSection hsSection--white">
       <div class="container" data-reveal>
         <div class="hsSectionTop">
-          <h2 class="hsH2">Project Experiences</h2>
+          <h2 class="hsH2">Experience & Projects</h2>
           <div class="hsRule"></div>
         </div>
 
@@ -851,7 +779,7 @@ export function mountForRecruiters(container) {
 
   // Build accordion items (keeps the plus icon aligned, regardless of title length)
   const acc = wrap.querySelector("#hsAccordion");
-  PROJECTS.filter((p) => p.id !== "capstone").forEach((p) => acc.appendChild(projectAccordionItem(p)));
+  PROJECTS.forEach((p) => acc.appendChild(projectAccordionItem(p)));
 
   container.appendChild(wrap);
 

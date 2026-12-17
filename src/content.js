@@ -6,51 +6,62 @@ export const PROFILE = {
   titlePrimary: "Software Engineer",
   titleSecondary: "Open to Application Support / QA / SQL-focused roles",
   education:
-    "BSc (Hons) in Computing, The Hong Kong Polytechnic University — Second-Class Honours.",
+    "BSc (Hons) in Computing, The Hong Kong Polytechnic University — Second-Class Honours, 2025.",
   shortIntro:
-    "I make Games • Applications • Systems • Experiences",
+    "Software Developer · Simulation, AR & Web",
+  summary: "I build driving simulators, augmented reality applications and web software in Hong Kong. At GoToSim, I turned my university capstone into a prototype for investor and customer demonstrations.",
+  certification: "Microsoft Certified: Azure AI Fundamentals (AI-900)",
   contact: {
     email: "Wongbu0195@gmail.com",
     linkedin: "linkedin.com/in/jasonbubu",
-    github: "github.com/bububoy0907"
+    github: "github.com/tszsheep"
   }
 };
 
 export const SKILLS = {
-  languages: ["Java", "Python", "C#", "C++", "JavaScript/TypeScript", "SQL"],
-  web: ["React", "Node.js", "Three.js", "WebGL", "Flask", "8th Wall", "Wix"],
-  systems: ["Docker", "Linux", "MongoDB", "Firebase", "Git", "basic CI concepts"],
-  additionals: ["Unity", "Unreal Engine", "Blender", "Figma", "SPSS", "R"]
+  languages: ["C#", "Java", "Python", "JavaScript", "TypeScript", "SQL"],
+  web: ["React", "Node.js", "Three.js", "A-Frame", "WebGL", "8th Wall"],
+  systems: ["Firebase", "MongoDB", "Git", "Docker", "Linux"],
+  additionals: ["Unity", "AR Foundation", "Unreal Engine", "Blender", "Figma"],
+  ai: ["Azure Custom Vision", "Unity Sentis", "Codex", "Workflow automation"]
 };
 
 export const PROJECTS = [
   {
+    id: "gotosim",
+    name: "GoToSim",
+    period: "May 2025 – Nov 2026",
+    oneLiner: "Software Developer · Hong Kong driving simulator",
+    responsibilities: [
+      "Reworked my Unity and C# capstone into a working prototype in one month, an estimated 67% less time than the company roadmap allowed.",
+      "Implemented 70+ traffic-rule checks across two driving-test routes for at least five investor and customer demonstrations.",
+      "Documented five functional modules to help the team maintain and extend the simulator."
+    ],
+    tech: ["Unity","C#","Blender"],
+    links: {}
+  },
+
+  {
     id: "webar",
     name: "PolyU-GO!",
     period: "Sep – Nov 2024",
-    oneLiner: "Pokémon GO–style WebAR scavenger hunt for PolyU COMP Info Day",
+    oneLiner: "Contract Software Developer · The Hong Kong Polytechnic University",
     responsibilities: [
-      "Delivered a Pokémon GO–style WebAR experience under a fixed event deadline by integrating 8th Wall with gameplay flow and UI.",
-      "Built a low-poly PolyU campus asset pipeline from Blender to WebGL and simplified scene complexity for mobile performance.",
-      "Worked directly with PolyU’s marketing team to refine requirements and iterate on content/UX throughout development.",
-      "Supported 2,000+ concurrent users during live usage and received ~90% positive feedback."
+      "Built a mobile WebAR scavenger hunt for COMP Info Day in four weeks. Firebase analytics recorded 2,000+ users and 500 concurrent users.",
+      "Worked with COMP and Marketing through three Agile iterations to refine the React interface and gameplay. About 90% of visitor feedback was positive.",
+      "Optimised 43 campus models for Android and iOS and used Three.js and A-Frame to render the campus in 8th Wall."
     ],
-    tech: ["Three.js", "TypeScript", "WebGL", "Firebase", "SQL", "8th Wall", "Figma", "3D modelling"],
-    links: {
-      repo: "[Repo Link]",
-      demo: "[Demo Video Coming Soon]",
-      caseStudy: "[Case Study]",
-      readme: "[Readme]"
-    },
+    tech: ["React","TypeScript","Three.js","A-Frame","8th Wall","Firebase","Blender"],
+    links: {"repo":"https://github.com/tszsheep/PolyU-GO"},
     screenshot: "./assets/screenshots/webar.png",
     gallery: [
       { type: "image", src: "./assets/gallery/webar/01.webp", tag: "",   caption: "Main Interface" },
       { type: "image", src: "./assets/gallery/webar/02.webp", tag: "",   caption: "Main Interface" },
       { type: "image", src: "./assets/gallery/webar/03.webp", tag: "",   caption: "webGL disabled view" },
-      { type: "image", src: "./assets/gallery/webar/04.webp", tag: "",   caption: "Figa Design" },
+      { type: "image", src: "./assets/gallery/webar/04.webp", tag: "",   caption: "Figma Design" },
       { type: "image", src: "./assets/gallery/webar/05.webp", tag: "",   caption: "8th-Wall Development" },
-      { type: "image", src: "./assets/gallery/webar/06.webp", tag: "",   caption: "3d Model Implementation" },
-      { type: "image", src: "./assets/gallery/webar/07.webp", tag: "",   caption: "3d Model Implementation" },
+      { type: "image", src: "./assets/gallery/webar/06.webp", tag: "",   caption: "3D Model Implementation" },
+      { type: "image", src: "./assets/gallery/webar/07.webp", tag: "",   caption: "3D Model Implementation" },
       { type: "image", src: "./assets/gallery/webar/08.webp", tag: "",   caption: "Campus 3D Model Design" },
       { type: "image", src: "./assets/gallery/webar/09.webp", tag: "",   caption: "Full Campus View" },
     ],
@@ -58,92 +69,67 @@ export const PROJECTS = [
 
   {
     id: "unity",
-    name: "Hong Kong Driving Simulator GoToSim R&D",
+    name: "3CForge Company Limited",
     period: "Apr – Jul 2024",
-    oneLiner:
-      "1:1 geospatial 3D replica of a Hong Kong driving-test route; demo-ready build under sprint constraints.",
+    oneLiner: "Software Developer Intern · InnoEX driving simulator",
     responsibilities: [
-      "Developed a 1:1 geospatially accurate 3D replica of the Happy Valley driving-test route in Unity using map data sources.",
-      "Implemented 70+ traffic-rule detection logics in C#.",
-      "Contributed to vehicle mechanics scripts work and VR-related integration tasks.",
-      "Delivered a showcase-ready build within a 2-week sprint.",
-      "Produced patch notes and technical documentation to support team delivery and maintenance.",
-      "Demoed the product at InnoEX, generating 500+ potential collaboration leads for the team."
+      "Built a 1:1 model of the Happy Valley driving-test route in Unity, including roads, buildings and roadside objects, for an InnoEX demo delivered in two weeks.",
+      "Programmed a five-stage C# workflow that let visitors start a drive, navigate the route, trigger rule checks, finish and restart.",
+      "Validated 70 traffic-rule checks and fixed simulation defects overnight so the exhibit could reopen for demonstrations."
     ],
-    tech: ["Unity", "C#", "OpenStreetMap", "Google Maps"],
-    links: {
-      repo: "[Request Access / Private Repo]",
-      demo: "[Demo Video]",
-      caseStudy: "[Case Study]",
-      readme: "[Readme]"
-    },
+    tech: ["Unity","C#","OpenStreetMap","Google Maps"],
+    links: {},
     screenshot: "./assets/screenshots/unity-driving.png",
         gallery: [
       { type: "image", src: "./assets/gallery/unity/01.webp", tag: "", caption: "AI Vehicle Behaviour Debug" },
       { type: "image", src: "./assets/gallery/unity/02.webp", tag: "", caption: "Capstone Project Title Screen" },
       { type: "image", src: "./assets/gallery/unity/03.webp", tag: "", caption: "Capstone Project Result Report" },
-      { type: "image", src: "./assets/gallery/unity/04.webp", tag: "", caption: "NPC Vehicle Waypoint Design" },      
+      { type: "image", src: "./assets/gallery/unity/04.webp", tag: "", caption: "NPC Vehicle Waypoint Design" },
       { type: "image", src: "./assets/gallery/unity/05.webp", tag: "", caption: "NPC Vehicle Waypoint Design" },
       { type: "image", src: "./assets/gallery/unity/06.webp", tag: "", caption: "Map Comparison with the actual Google Street View" },
       { type: "image", src: "./assets/gallery/unity/07.webp", tag: "", caption: "Map Comparison with the actual Google Street View" },
-      { type: "image", src: "./assets/gallery/unity/08.webp", tag: "", caption: "Map Comparison with the actual Google Street View" },  
+      { type: "image", src: "./assets/gallery/unity/08.webp", tag: "", caption: "Map Comparison with the actual Google Street View" },
       { type: "image", src: "./assets/gallery/unity/09.webp", tag: "", caption: "Map Comparison with the actual Google Street View" },
       { type: "image", src: "./assets/gallery/unity/10.webp", tag: "", caption: "Map Comparison with the actual Google Street View" },
       { type: "image", src: "./assets/gallery/unity/11.webp", tag: "", caption: "Map Comparison with the actual Google Street View" },
-      { type: "image", src: "./assets/gallery/unity/12.webp", tag: "", caption: "Map Comparison with the actual Google Street View" },  
+      { type: "image", src: "./assets/gallery/unity/12.webp", tag: "", caption: "Map Comparison with the actual Google Street View" },
       { type: "image", src: "./assets/gallery/unity/13.webp", tag: "", caption: "Map Comparison with the actual Google Street View" },
       { type: "image", src: "./assets/gallery/unity/14.webp", tag: "", caption: "Map Comparison with the actual Google Street View" },
       { type: "image", src: "./assets/gallery/unity/15.webp", tag: "", caption: "Vehicle POV" },
-      { type: "image", src: "./assets/gallery/unity/16.webp", tag: "", caption: "Traffic Intersection Design" },  
-      { type: "image", src: "./assets/gallery/unity/17.webp", tag: "", caption: "NPV Vehicle collider design" },
+      { type: "image", src: "./assets/gallery/unity/16.webp", tag: "", caption: "Traffic Intersection Design" },
+      { type: "image", src: "./assets/gallery/unity/17.webp", tag: "", caption: "NPC Vehicle collider design" },
       { type: "image", src: "./assets/gallery/unity/18.webp", tag: "", caption: "AI Vehicle Behaviour Log" },
       { type: "image", src: "./assets/gallery/unity/19.webp", tag: "", caption: "Map Design in Blender" },
-      { type: "image", src: "./assets/gallery/unity/20.webp", tag: "", caption: "Traffic-rule Alert UI" },  
+      { type: "image", src: "./assets/gallery/unity/20.webp", tag: "", caption: "Traffic-rule Alert UI" },
     ],
   },
 
-  // NEW: Capstone project
   {
-    id: "capstone",
-    name: "AI-Based Private Car Driving Simulator",
-    period: "2024 – 2025",
-    oneLiner: "Capstone project focused on realistic Hong Kong driving scenarios",
+    id: "dysphagia",
+    name: "AR-Guided Dysphagia Management Trainer",
+    period: "Independent project",
+    oneLiner: "An interactive swallowing simulation for a training mannequin",
     responsibilities: [
-      "Developed a driving-simulator capstone project aligned with realistic Hong Kong driving-test scenarios.",
-      "Prepared research/technical write-up for an AI-based driving simulator paper in preparation with a PolyU supervisor.",
-      "Packaged the capstone result as a foundation for ongoing product development (GoToSim)."
+      "Used AR Foundation to anchor anatomy overlays to a mannequin. Users can tap structures to read descriptions and compare animations of normal swallowing and choking.",
+      "Photographed and labelled 1,500+ images to train an Azure Custom Vision model to recognise three spoon types.",
+      "Integrated the model with Unity Sentis so the prototype responds to the selected spoon with real-time animation feedback."
     ],
-    tech: ["Unity", "C#", "Blender", "Technical Writing"],
-    links: {
-      repo: "[Repo Link / Not Public]",
-      demo: "[Demo Video Coming Soon]",
-      caseStudy: "[Case Study]",
-      readme: "[Readme]"
-    },
-    screenshot: "./assets/screenshots/capstone.png",
+    tech: ["Unity","C#","AR Foundation","Azure Custom Vision","Unity Sentis"],
+    links: {}
   },
 
   {
     id: "wishcraft",
-    name: "BladeCyber — A Live MMORPG in Minecraft",
+    name: "BladeCyber · WishCraft Development",
     period: "Jun 2017 – Nov 2020",
-    oneLiner: "Hands-on experience running a live online service with reliability and scaling considerations.",
+    oneLiner: "Co-Founder & Game Developer · Minecraft MMORPG",
     responsibilities: [
-      "Built and operated an open-world MMORPG serving players across Hong Kong, Macau, and Taiwan.",
-      "Achieved 7,000 unique registrations with steady ~150 concurrent players.",
-      "Developed core server and gameplay systems in Java.",
-      "Maintained plugin configurations and handled ongoing live-ops tuning.",
-      "Performed production debugging and incident troubleshooting to keep services stable.",
-      "Implemented multi-instance auto-scaling and routing to manage peak loads smoothly.",
-      "Built and moderated a 1,000+ member Discord community for announcements and player support."
+      "Worked with an 11-person team to run a server with 7,000+ registered players and 150+ concurrent players at peak.",
+      "Configured dungeon encounters and monster skills with SkillAPI and MythicMobs. Reduced particle effects after players reported frame drops during boss fights.",
+      "Triaged 15+ tickets each week in a Discord community of 1,000+ members and prioritised gameplay fixes."
     ],
-    tech: ["Linux", "Java", "Ops/Systems", "Minecraft server ecosystem"],
-    links: {
-      repo: "[Repo Link]",
-      demo: "[Demo Video]",
-      caseStudy: "[Case Study]",
-      readme: "[Readme]"
-    },
+    tech: ["SkillAPI","MythicMobs","Linux","Minecraft"],
+    links: {},
     screenshot: "./assets/screenshots/wishcraft.png",
         gallery: [
       { type: "image", src: "./assets/gallery/wishcraft/01.webp", tag: "",   caption: "Server Banner" },
@@ -168,45 +154,50 @@ export const PROJECTS = [
   },
 
   {
+    id: "capstone",
+    name: "AI-Based Private Car Driving Simulator",
+    period: "2024 – 2025",
+    oneLiner: "PolyU computing capstone · Hong Kong driving tests",
+    responsibilities: [
+      "Built a Unity simulator that recreates Hong Kong driving-test scenarios and reports the results of each drive.",
+      "Designed waypoint paths for simulated traffic and tested vehicle behaviour at intersections.",
+      "Used this project as the starting point for the GoToSim prototype."
+    ],
+    tech: ["Unity","C#","Blender"],
+    links: {"repo":"https://github.com/tszsheep/Capstone-driving-sims-HK"},
+    screenshot: "./assets/screenshots/capstone.png",
+  },
+
+  {
     id: "petmatch",
     name: "PetMatch",
     period: "2025",
-    oneLiner: "A full-stack pet-matching marketplace concept with swipe-based discovery.",
+    oneLiner: "A full-stack application for finding pets",
     responsibilities: [
-      "Architected a React + Node.js application with swipe-based browsing powered by a simple recommendation approach.",
-      "Established a Dockerized development environment to standardize local setup and reduce onboarding friction.",
-      "Set up a basic CI workflow to support faster iteration and more reliable delivery.",
-      "Documented project setup, feature workflows, and development conventions for maintainability."
+      "Built a React interface for browsing pet profiles and swiping to express interest.",
+      "Designed the MongoDB data model and Node.js API to save preferences and matches.",
+      "Standardised local setup with Docker and added a continuous integration workflow for the two-week sprint."
     ],
-    tech: ["React", "Node.js", "Docker", "Git"],
-    links: {
-      repo: "[Repo Link]",
-      demo: "[Demo Video]",
-      caseStudy: "[Case Study]",
-      readme: "[Readme]"
-    },
+    tech: ["React","Node.js","MongoDB","Docker","Git"],
+    links: {"repo":"https://github.com/tszsheep/pet-match"},
     screenshot: "./assets/screenshots/petmatch.png",
     gallery: [
       { type: "image", src: "./assets/gallery/petmatch/01.webp", tag: "",  caption: "Main Interface" },
     ],
   },
-    {
+
+  {
     id: "candy",
     name: "Revenge Recipe",
     period: "2024",
-    oneLiner: "A Unity Candy-themed RPG Game Practice",
+    oneLiner: "A candy-themed role-playing game built in Unity",
     responsibilities: [
-      "Designed the candy-theme map and the terrain layout design within 1 week.",
-      "Designed the character model and the monster model.",
-      "Developed the quest system, game flow, and boss fight logic.",
+      "Designed the terrain and laid out the game map in one week.",
+      "Modelled the playable character and monsters in Blender.",
+      "Programmed quest progression and the boss encounter in C#."
     ],
-    tech: ["Unity", "C#", "Blender"],
-    links: {
-      repo: "[Repo Link]",
-      demo: "[Demo Video]",
-      caseStudy: "[Case Study]",
-      readme: "[Readme]"
-    },
+    tech: ["Unity","C#","Blender"],
+    links: {},
     screenshot: "./assets/screenshots/candy.png",
     gallery: [
       { type: "image", src: "./assets/gallery/candy/01.webp", tag: "",  caption: "Game Play Screenshots" },
@@ -246,26 +237,19 @@ export const PROJECTS = [
       { type: "image", src: "./assets/gallery/candy/35.webp", tag: "",  caption: "Game Play Screenshots" },
     ],
   },
-    {
+
+  {
     id: "unreal",
     name: "Unreal Island",
     period: "2024",
-    oneLiner: "An Unreal Engine Auto-material Terrain Design Practice",
+    oneLiner: "An Unreal Engine study of coastal terrain and materials",
     responsibilities: [
-          "Recreated an island environment by studying Sea of Thieves’ Smugglers Bay and translating the layout into a UE terrain blockout.",
-          "Sculpted terrain and refined shoreline/cliff shapes to match the reference composition and improve readability from player viewpoints.",
-          "Built a custom auto-material workflow for terrain texturing (slope/height-based blending) to reduce manual painting and keep materials consistent.",
-          "Enabled Nanite where appropriate and tuned assets/materials for stable real-time rendering.",
-          "Designed foliage placement (trees/grass) and adjusted density/LOD settings for performance-aware vegetation rendering.",
-          "Iterated lighting and scene dressing to achieve a cohesive mood while keeping the project focused on terrain/material fundamentals."
+      "Sculpted cliffs and shorelines and checked their silhouettes from player viewpoints.",
+      "Built a landscape material that blends textures by slope and elevation, reducing manual painting.",
+      "Adjusted foliage density, levels of detail and Nanite settings for real-time rendering."
     ],
-    tech: ["Unreal Engine", "Landscape", "Auto-Materials", "Nanite", "Foliage"],
-    links: {
-      repo: "[Repo Link]",
-      demo: "[Demo Video]",
-      caseStudy: "[Case Study]",
-      readme: "[Readme]"
-    },
+    tech: ["Unreal Engine","Landscape","Nanite","Foliage"],
+    links: {},
     screenshot: "./assets/screenshots/unreal.png",
     gallery: [
       { type: "image", src: "./assets/gallery/unreal/01.webp", tag: "",  caption: "Final Result Screenshots" },
@@ -283,23 +267,22 @@ export const PROJECTS = [
       { type: "image", src: "./assets/gallery/unreal/13.webp", tag: "",  caption: "Development Progress" },
       { type: "image", src: "./assets/gallery/unreal/14.webp", tag: "",  caption: "Development Progress" },
       { type: "image", src: "./assets/gallery/unreal/15.webp", tag: "",  caption: "Development Progress" },
-      
+
     ],
   }
 ];
 
-// NEW: Research section
 export const RESEARCH = [
   {
     title: "AI-Based Private Car Driving Simulator with Realistic Traffic Scenarios in Hong Kong",
-    note: "Research paper in preparation with Prof. Jeff Kai-Tai Tang, The Hong Kong Polytechnic University."
+    note: "Capstone research with Prof. Jeff Kai-Tai Tang, The Hong Kong Polytechnic University."
   }
 ];
 
 // NEW: Looking for section
 export const LOOKING_FOR = {
   text:
-    "I’m targeting early-career Software Engineer roles where debugging, reliability, and clean delivery matter. I’m also open to Application Support, QA/UAT, and SQL-focused roles where I can apply my troubleshooting mindset, production support experience, and structured testing approach."
+    "I’m looking for software development, application support and QA roles where I can build features, investigate defects and test how systems behave in use."
 };
 
 // Update navigation if you use ELEVATOR_FLOORS for a sidebar/scroll UI

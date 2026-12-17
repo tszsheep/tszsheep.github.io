@@ -6,17 +6,6 @@ function safeUrl(raw) {
   if (raw.startsWith("http://") || raw.startsWith("https://")) return raw;
   return `https://${raw}`;
 }
-const PROJECT_REPOS = {
-  webar: "https://github.com/bububoy0907/PolyU-GO",
-  capstone: "https://github.com/bububoy0907/Capstone-driving-sims-HK",
-  petmatch: "https://github.com/bububoy0907/pet-match",
-};
-
-function getRepoUrl(projectId) {
-  const url = PROJECT_REPOS[projectId];
-  return url ? safeUrl(url) : null;
-}
-
 function linkChip(text) {
   const a = document.createElement("a");
   a.className = "link";
@@ -45,7 +34,7 @@ function pill(text) {
 function projectCard(p) {
   const el = document.createElement("article");
   el.className = "projectCard";
-  const repoUrl = getRepoUrl(p.id);
+  const repoUrl = p.links?.repo;
 
   el.innerHTML = `
     <div class="projectHead">
@@ -86,7 +75,7 @@ function projectCard(p) {
   img.decoding = "async";
 
   img.addEventListener("load", () => {
-    
+
     const ratio = img.naturalHeight / Math.max(1, img.naturalWidth);
     const isPortrait = ratio > 1.15;
     thumb.classList.toggle("thumb--portrait", isPortrait);
@@ -144,13 +133,9 @@ export function mountTraditional(container) {
   about.id = "about";
   about.innerHTML = `
     <h2>Summary</h2>
-    <p>
-      I am a BSc in Computing graduate from The Hong Kong Polytechnic University (Second-Class Honours, May 2025). 
-      I have built interactive web and Unity projects, including a WebAR scavenger hunt, a driving simulator, and a live online game service. 
-      My main technical background includes TypeScript/JavaScript, C#, Java, SQL, Unity, Git, Docker, and Linux. 
-      I am looking for early-career software engineering opportunities where I can contribute through implementation, debugging, and reliable delivery, 
-      and I am also open to application support, QA/UAT, and SQL-focused roles.
-    </p>
+    <p>${PROFILE.education}</p>
+    <p>${PROFILE.summary}</p>
+    <p>${PROFILE.certification}</p>
   `;
   wrap.appendChild(about);
 
@@ -158,7 +143,7 @@ export function mountTraditional(container) {
   const projects = document.createElement("section");
   projects.className = "card section section--projects";
   projects.id = "projects";
-  projects.innerHTML = `<h2>Project Experience</h2>`;
+  projects.innerHTML = `<h2>Experience & Projects</h2>`;
   const grid = document.createElement("div");
   grid.className = "projectGrid";
   PROJECTS.forEach((p) => grid.appendChild(projectCard(p)));
@@ -175,7 +160,8 @@ export function mountTraditional(container) {
   skillWrap.appendChild(skillGroup("Languages", SKILLS.languages));
   skillWrap.appendChild(skillGroup("Web", SKILLS.web));
   skillWrap.appendChild(skillGroup("Systems/Tools", SKILLS.systems));
-  skillWrap.appendChild(skillGroup("Additionals", SKILLS.additionals));
+  skillWrap.appendChild(skillGroup("3D & Design", SKILLS.additionals));
+  skillWrap.appendChild(skillGroup("AI & Automation", SKILLS.ai));
   skills.appendChild(skillWrap);
   wrap.appendChild(skills);
 
@@ -231,9 +217,9 @@ export function mountTraditional(container) {
       </div>
     </div>
 
-    
+
   `;
-  
+
   wrap.appendChild(contact);
 
   container.appendChild(wrap);
