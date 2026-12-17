@@ -2826,3 +2826,10 @@ body[data-page="for-recruiters"] .topbar { background: rgba(10, 14, 20, .9); }
   .section--contact .contactGrid { gap: 16px; }
   .hsFilterChip { line-height: 1.3; }
 }
+
+.thumb img[data-zoomable="false"],
+.hsSlideImg[data-zoomable="false"] {
+  pointer-events: none;
+  cursor: default;
+  -webkit-touch-callout: none;
+}

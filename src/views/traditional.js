@@ -72,7 +72,8 @@ function projectCard(p) {
 
   const img = document.createElement("img");
   img.src = p.screenshot;
-  img.alt = `Screenshot for ${p.name}`;
+  const caption = p.gallery?.find(item => item.src === p.screenshot)?.caption;
+  img.alt = caption || `Screenshot for ${p.name}`;
   img.loading = "lazy";
   img.decoding = "async";
 
@@ -87,24 +88,22 @@ function projectCard(p) {
     thumb.remove();
   }, { once: true });
 
-  img.addEventListener("click", () => {
-    window.open(img.src, "_blank", "noopener,noreferrer");
-  });
-
+  if (p.zoomable === false) {
+    img.draggable = false;
+    img.dataset.zoomable = "false";
+  } else {
+    img.addEventListener("click", () => {
+      window.open(img.src, "_blank", "noopener,noreferrer");
+    });
+  }
   thumb.appendChild(img);
-
-  // Insert thumb before links
-  const linksRow = el.querySelector(".linksRow");
-  el.insertBefore(thumb, linksRow);
-
-  // Links
-  /*
-  const linkWrap = el.querySelector(".linkChips");
-  linkWrap.appendChild(linkChip(p.links.repo));
-  linkWrap.appendChild(linkChip(p.links.demo));
-  linkWrap.appendChild(linkChip(p.links.caseStudy));
-  linkWrap.appendChild(linkChip(p.links.readme));
-  */
+  el.appendChild(thumb);
+  if (caption) {
+    const label = document.createElement("p");
+    label.className = "meta";
+    label.textContent = caption;
+    el.appendChild(label);
+  }
   return el;
 }
 

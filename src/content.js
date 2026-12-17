@@ -30,6 +30,10 @@ export const PROJECTS = [
   {
     id: "gotosim",
     // gotosim screenshots
+    screenshot: "./assets/gallery/gotosim/15.webp",
+    gallery: [
+      { type: "image", src: "./assets/gallery/gotosim/15.webp", caption: "Driver’s view of the Hong Kong route with gear and steering indicators." },
+    ],
     // end gotosim screenshots
     name: "GoToSim",
     period: "May 2025 – Nov 2026",
@@ -97,7 +101,6 @@ export const PROJECTS = [
       { type: "image", src: "./assets/gallery/unity/12.webp", tag: "", caption: "Map Comparison with the actual Google Street View" },
       { type: "image", src: "./assets/gallery/unity/13.webp", tag: "", caption: "Map Comparison with the actual Google Street View" },
       { type: "image", src: "./assets/gallery/unity/14.webp", tag: "", caption: "Map Comparison with the actual Google Street View" },
-      { type: "image", src: "./assets/gallery/unity/15.webp", tag: "", caption: "Vehicle POV" },
       { type: "image", src: "./assets/gallery/unity/16.webp", tag: "", caption: "Traffic Intersection Design" },
       { type: "image", src: "./assets/gallery/unity/17.webp", tag: "", caption: "NPC Vehicle collider design" },
       { type: "image", src: "./assets/gallery/unity/18.webp", tag: "", caption: "AI Vehicle Behaviour Log" },
@@ -108,7 +111,14 @@ export const PROJECTS = [
 
   {
     id: "dysphagia",
+    zoomable: false,
     // dysphagia screenshots
+    screenshot: "./assets/gallery/dysphagia/01.png",
+    gallery: [
+      { type: "image", src: "./assets/gallery/dysphagia/01.png", caption: "Front view of the airway and lungs overlaid on the training mannequin." },
+      { type: "image", src: "./assets/gallery/dysphagia/02.png", caption: "Side view of the anatomy overlay during a swallowing simulation." },
+      { type: "image", src: "./assets/gallery/dysphagia/03.jpeg", caption: "AR tracking test showing feature points detected on a reference object." },
+    ],
     // end dysphagia screenshots
     name: "AR-Guided Dysphagia Management Trainer",
     period: "Independent project",

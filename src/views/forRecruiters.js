@@ -179,13 +179,14 @@ function buildGalleryItems(projects) {
     run.forEach((it, idx) => {
       items.push({
         projectId: p.id,
+        zoomable: p.zoomable !== false,
         projectName: meta.shortName,
         type: it.type || "image",
         src: it.src,
         poster: it.poster,
         tag: it.tag || meta.shortName,
         caption: it.caption || p.name,
-        alt: it.alt || `Media: ${p.name} (${idx + 1})`,
+        alt: it.alt || it.caption || `Media: ${p.name} (${idx + 1})`,
       });
     });
   });
@@ -322,7 +323,7 @@ function renderGallerySlide(it) {
       `
       : `
         <img
-          class="hsSlideImg"
+          class="hsSlideImg" data-zoomable="${it.zoomable}"
           src="${escapeHtml(it.src)}"
           alt="${escapeHtml(it.alt)}"
           loading="lazy"
@@ -342,11 +343,13 @@ function renderGallerySlide(it) {
   `;
 }
 
+const zoomableImage = '.hsSlideImg[data-zoomable="true"]';
+
 function getCurrentGalleryImageItems(root) {
   const slides = Array.from(root.querySelectorAll("#hsGalleryTrack .hsSlide"));
   return slides
     .map((slide) => {
-      const img = slide.querySelector(".hsSlideImg");
+      const img = slide.querySelector(zoomableImage);
       if (!img) return null;
 
       const tags = Array.from(slide.querySelectorAll(".hsSlideTag")).map((el) => el.textContent.trim());
@@ -541,12 +544,12 @@ function setupGalleryLightbox(root) {
   };
 
   const onTrackClick = (e) => {
-    const clickedImg = e.target.closest(".hsSlideImg");
+    const clickedImg = e.target.closest(zoomableImage);
     if (!clickedImg) return;
 
     syncItems();
 
-    const imgs = Array.from(root.querySelectorAll("#hsGalleryTrack .hsSlideImg"));
+    const imgs = Array.from(track.querySelectorAll(zoomableImage));
     const index = imgs.indexOf(clickedImg);
     if (index === -1) return;
 

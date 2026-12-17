@@ -1,5 +1,12 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 
+const captions = {
+  "gotosim/15.webp": "Driver’s view of the Hong Kong route with gear and steering indicators.",
+  "dysphagia/01.png": "Front view of the airway and lungs overlaid on the training mannequin.",
+  "dysphagia/02.png": "Side view of the anatomy overlay during a swallowing simulation.",
+  "dysphagia/03.jpeg": "AR tracking test showing feature points detected on a reference object."
+};
+
 const content = new URL("../src/content.js", import.meta.url);
 let source = readFileSync(content, "utf8");
 for (const id of ["gotosim", "dysphagia"]) {
@@ -17,7 +24,10 @@ for (const id of ["gotosim", "dysphagia"]) {
   const lines = [start];
   if (images.length) {
     lines.push(`    screenshot: "${images[0]}",`, "    gallery: [");
-    images.forEach((src, i) => lines.push(`      { type: "image", src: "${src}", caption: "Screenshot ${i + 1}" },`));
+    images.forEach((src, i) => {
+      const caption = captions[src.slice("./assets/gallery/".length)] ?? `Screenshot ${i + 1}`;
+      lines.push(`      { type: "image", src: "${src}", caption: ${JSON.stringify(caption)} },`);
+    });
     lines.push("    ],");
   }
   source = source.slice(0, first) + lines.join(newline) + newline + source.slice(last);
